@@ -1,0 +1,48 @@
+{
+  "problem": "PC-259",
+  "problem_id": "PC-000259",
+  "claim_type": "partial_result",
+  "title": "Eleven mutually unbiased bases in dimension 5832 and a general abelian Hadamard-difference-matrix construction",
+  "summary": "Proves a general abelian Hadamard-difference-matrix MUB construction (M(h^2/2) >= k + 1 from any real Hadamard matrix H_h and any (A, k; 1)-difference matrix over any finite abelian group A of even order h, without requiring an elementary abelian Sylow 2-subgroup). Combining it with Paley's H_108 (q = 107) and the (108, 10; 1)-difference matrix over GF(4)^+ x GF(27)^+ from Abel, Janiszczak, and Staszewski (2025, doi:10.1007/s10623-025-01629-5; arXiv:2412.00480v1) yields an exact certified lower bound M(5832) >= 11 (5832 = 2^3 * 3^6 = 8 * 3^6), beating T(5832) = 9 by +2 and beating arXiv:2609.40311v1's N(8 * 3^n) >= 10 (n = 4 or n >= 6) by +1. Tensoring yields M(5832 * m) >= 11 for m = 1 or lambda(m) >= 11, in particular M(8 * 3^n) >= 11 = T(8 * 3^n) + 2 for n = 6 and all n >= 9 (with explicit caveats for n = 7, 8 and cofactors such as m = 23). Also exhaustively checks that the AJS (108, 10; 1)-DM has no 11th-row extension inside the <V, W>-orbit ansatz with w_11 = x * v_11.",
+  "main_bounds": {
+    "dimension": 5832,
+    "factorization": "2^3 * 3^6",
+    "M_lower_bound": 11,
+    "tensor_product_bound_T": 9,
+    "prior_2609_40311_bound": 10,
+    "gain_over_T": 2,
+    "gain_over_2609_40311": 1,
+    "infinite_family": "M(8 * 3^n) >= 11 for n in {6} U {n >= 9}",
+    "general_family": "M(5832 * m) >= 11 for m = 1 or lambda(m) >= 11"
+  },
+  "prior_issues_checked": [
+    "#568 (challenge upheld, role of arXiv:2611.06917)",
+    "#4057 (PC-6341, bipartite tensor-product extendibility for D = 12, 15, 20)"
+  ],
+  "files": [
+    "proof.md",
+    "verify.py",
+    "dm_108_10_1.json",
+    "check_output.txt",
+    "README.md",
+    "log.md",
+    "candidate.json"
+  ],
+  "verification": {
+    "command": "python3 -B verify.py",
+    "exit_code": 0,
+    "deterministic": true,
+    "status": "PASS",
+    "dm_sha256": "537606a65189464e7a3f0d8ad0aaa7241302983f108873a59fa7878665897447",
+    "total_cross_basis_overlaps_certified": 1530550080,
+    "direct_5832_ziw_and_acb_pairs_checked": 45,
+    "acb_max_ball_rad_ceil": "1.638690e-77",
+    "mutation_self_tests_passed": 4
+  },
+  "caveats": [
+    "Exact M(d) remains open for d = 5832 and all non-prime-power d >= 10.",
+    "n = 7 and n = 8 in d = 8 * 3^n are not raised to 11 by tensoring 5832 with 3 or 9 (they stay at 10 via arXiv:2609.40311v1).",
+    "For cofactors m divisible by prime powers q = 7 (mod 8) such as m = 23, Paley's q(q+1) construction gives a larger bound (e.g., M(5832 * 23) >= 24).",
+    "Proposition 3 excludes 11th-row extensions only within the fixed <V, W>-orbit ansatz with w_11 = x * v_11."
+  ]
+}
